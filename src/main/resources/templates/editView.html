@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar Vista</title>
+    <style>
+        body {
+            background-image: url('b.png');
+            background-size: cover;
+            background-position: center;
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        h1 {
+            text-align: center;
+            color: #ffffff;
+            margin-bottom: 20px;
+        }
+        .generic2 {
+            width: 100%;
+            margin-top: 10px;
+            display: flex;
+            justify-content: center;
+        }
+        p {
+            width: 100%;
+            margin: 10px 0;
+        }
+        input[type="text"],
+        input[type="number"],
+        textarea,
+        input[type="submit"],
+        input[type="hidden"] {
+            width: 100%;
+            padding: 12px;
+            margin-top: 5px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        input[type="submit"] {
+            background-color: #4caf50;
+            color: #fff;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        input[type="submit"]:hover {
+            background-color: #45a049;
+        }
+        img.preview {
+            max-width: 100%;
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container" th:if="${idView == 0}">
+    <form action="viewEdit" method="post" enctype="multipart/form-data">
+        <p>Título: <input type="text" name="tittle" th:value="${tittle}" /></p>
+        <p>Hoja: <input type="number" name="sheet" th:value="${sheet}" /></p>
+
+<p>Tema: 
+    <select name="theme">
+        <option th:each="t : ${themes}"
+                th:value="${t.theme}"
+                th:text="${t.theme}"
+                th:selected="${t.theme == theme}">
+        </option>
+    </select>
+</p>
+        <p>Contenido:</p>
+        <textarea name="content" th:text="${content}"></textarea>
+
+       
+  
+        <p>Subir primera imagen: <input type="file" name="imageFile" accept="image/*" /></p>
+ <p>Subir segunda imagen: <input type="file" name="imageFile2" accept="image/*" /></p>
+
+        <input type="hidden" name="id" th:value="${idView}" />
+
+        <div class="generic2">
+            <input type="submit" value="Guardar" />
+        </div>
+    </form>
+
+    <div class="generic2">
+        <form action="userInfo" method="get">
+            <input type="submit" value="Volver" />
+        </form>
+    </div>
+</div>
+<div class="container" th:if="${idView != 0}">
+    <form action="viewEdit" method="post" enctype="multipart/form-data">
+        <p>Título: <input type="text" name="tittle" th:value="${tittle}" /></p>
+        <p>Hoja: <input type="number" name="sheet" th:value="${sheet}" /></p>
+
+<p>Tema: 
+    <select name="theme">
+       <option th:each="t : ${themes}"
+                th:value="${t.theme}"
+                th:text="${t.theme}"
+                th:selected="${t.theme == theme}">
+        </option>
+    </select>
+</p>
+        <p>Contenido:</p>
+        <textarea name="content" th:text="${content}"></textarea>
+
+        <p th:if="${imagePath != null}">
+           <p>Imagen actual:</p>
+<img th:if="${imagePath != null}" th:src="@{'/' + ${imagePath}}" alt="Imagen actual" style="max-width: 100%;" />
+        </p>
+        <p th:if="${imagePath2 != null}">
+           <p>Imagen actual:</p>
+<img th:if="${imagePath2 != null}" th:src="@{'/' + ${imagePath2}}" alt="Imagen actual" style="max-width: 100%;" />
+        </p>
+        <p>Subir primera imagen: <input type="file" name="imageFile" accept="image/*" /></p>
+ <p>Subir segunda imagen: <input type="file" name="imageFile2" accept="image/*" /></p>
+
+        <input type="hidden" name="id" th:value="${idView}" />
+
+        <div class="generic2">
+            <input type="submit" value="Guardar" />
+        </div>
+    </form>
+
+    <div class="generic2">
+        <form action="userInfo" method="get">
+            <input type="submit" value="Volver" />
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

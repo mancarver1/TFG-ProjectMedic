@@ -1,0 +1,83 @@
+<html xmlns:th="https://thymeleaf.org">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body {
+background-image: url('b.png');
+    background-size: cover;
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+}
+
+h1 {
+    text-align: center;
+    color: #ffffff; /* color del texto */
+}
+
+form {
+    max-width: 400px;
+    margin: 20px auto;
+    background: rgba(255, 255, 255, 0.8); /* fondo semi-transparente */
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+p {
+    margin: 10px 0;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+input[type="submit"] {
+    background-color: #4caf50; /* color de fondo verde */
+    color: #fff; /* color del texto blanco */
+    cursor: pointer;
+}
+
+input[type="submit"]:hover {
+    background-color: #45a049; /* color de fondo verde oscuro al pasar el ratón */
+}
+
+</style>
+<head>
+<meta charset="UTF-8">
+<title>PROJECT MEDIC</title>
+</head>
+
+<body>
+
+	<h1>PROJECT MEDIC</h1>
+	<form action="userFind" method="post">
+
+		<p>
+			Usuario: <input type="text" name="username" />
+		</p>
+
+		<p>
+			Contraseña: <input type="text" name="cont" />
+		</p>
+
+
+		<p>
+			<input type="submit" value="Acceder" />
+		</p>
+	</form>
+
+
+	<form action="user" method="get">
+
+
+
+		<p>
+			<input type="submit" value="Crear Cuenta" />
+		</p>
+	</form>
+</body>
+</html>

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exploración Pulmonar</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-image: url('b.png');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      min-height: 100vh;
+      padding-top: 70px;
+    }
+
+    .header {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 60px;
+      background-color: #008000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    .header a {
+      color: white;
+      font-weight: bold;
+      text-decoration: none;
+      font-size: 1rem;
+      padding: 8px 12px;
+      background-color: rgba(0,0,0,0.2);
+      border-radius: 4px;
+      transition: background-color 0.3s;
+    }
+
+    .header a:hover {
+      background-color: rgba(0,0,0,0.4);
+    }
+
+    .container {
+      width: 90%;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+      background: rgba(255,255,255,0.95);
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .button-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+      margin-top: 2rem;
+    }
+
+    .menu-button {
+      background-color: #008000;
+      color: white;
+      padding: 1rem 1.5rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background-color 0.3s ease, transform 0.2s;
+      min-width: 250px;
+      text-align: center;
+    }
+
+    .menu-button:hover {
+      background-color: #1e5cb8;
+      transform: translateY(-2px);
+    }
+
+    .pagination-controls {
+      display: flex;
+      justify-content: center;
+      margin-top: 30px;
+    }
+
+    .pagination {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pagination-button {
+      background-color: #999000;
+      color: white;
+      padding: 12px 24px;
+      margin: 0;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    .pagination-button:hover {
+      background-color: #006400;
+      transform: translateY(-2px);
+    }
+
+    .pagination .active a {
+      background-color: #006400 !important;
+      transform: scale(1.05);
+      box-shadow: 0 0 0 2px #004d00;
+    }
+
+    @media (max-width: 600px) {
+      .header { padding: 10px; }
+      .menu-button { font-size: 0.9rem; }
+      .pagination-button { font-size: 14px; padding: 10px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="header">
+ <div style="display: flex; align-items: center; width: 100%; position: relative;">
+    <a th:href="@{/home}" style="position: absolute; left: 0;">Volver</a>
+    <a th:href="@{/userInfo}" th:text="${us}" style="margin: 0 auto;">Usuario</a>
+</div>
+</div>
+
+  <div class="container">
+
+    <div style="margin-bottom: 1rem; text-align: center;">
+      <input type="text" id="searchBar" placeholder="Buscar tema..." 
+             style="padding: 0.5rem; width: 60%; max-width: 400px; font-size: 1rem; border-radius: 6px; border: 1px solid #ccc;">
+    </div>
+
+    <div id="temaContainer" class="button-grid"></div>
+
+    <div class="pagination-controls">
+      <ul id="pagination" class="pagination"></ul>
+    </div>
+  </div>
+
+<script th:inline="javascript">
+/*<![CDATA[*/
+const temasMap = /*[[${temasMap}]]*/ {};  
+const temasPaginados = /*[[${temasPaginados}]]*/ [];  
+const allTemas = Object.keys(temasMap);  
+const temasPerPage = 5;
+let currentPage = /*[[${currentPage}]]*/ 1;
+let filteredTemas = [...temasPaginados];
+
+const temaContainer = document.getElementById('temaContainer');
+const pagination = document.getElementById('pagination');
+const searchBar = document.getElementById('searchBar');
+
+function renderTemas() {
+  temaContainer.innerHTML = '';
+  const start = (currentPage - 1) * temasPerPage;
+  const end = start + temasPerPage;
+  const temasToShow = filteredTemas.slice(start, end);
+
+  temasToShow.forEach(tema => {
+    const form = document.createElement('form');
+    form.action = '/ver-vista';
+    form.method = 'get';
+    form.innerHTML = `
+      <input type="hidden" name="theme" value="${tema}" />
+      <button type="submit" class="menu-button">${tema}</button>
+    `;
+    temaContainer.appendChild(form);
+  });
+
+  renderPagination();
+}
+
+function renderPagination() {
+  pagination.innerHTML = '';
+  const totalPages = /*[[${totalPages}]]*/ 1;
+
+  if (totalPages <= 1) return;
+
+  if (currentPage > 1) {
+    const prev = document.createElement('li');
+    prev.innerHTML = `<a href="#" class="pagination-button">Anterior</a>`;
+    prev.addEventListener('click', e => {
+      e.preventDefault();
+      currentPage--;
+      renderTemas();
+    });
+    pagination.appendChild(prev);
+  }
+
+  for (let i = 1; i <= totalPages; i++) {
+    const li = document.createElement('li');
+    if (i === currentPage) li.classList.add('active');
+    li.innerHTML = `<a href="#" class="pagination-button">${i}</a>`;
+    li.addEventListener('click', e => {
+      e.preventDefault();
+      currentPage = i;
+      renderTemas();
+    });
+    pagination.appendChild(li);
+  }
+
+  if (currentPage < totalPages) {
+    const next = document.createElement('li');
+    next.innerHTML = `<a href="#" class="pagination-button">Siguiente</a>`;
+    next.addEventListener('click', e => {
+      e.preventDefault();
+      currentPage++;
+      renderTemas();
+    });
+    pagination.appendChild(next);
+  }
+}
+searchBar.addEventListener('input', () => {
+  const query = searchBar.value.toLowerCase();
+
+  filteredTemas = allTemas.filter(tema => {
+    const temaMatches = tema.toLowerCase().includes(query);
+    const tittleMatches = temasMap[tema].some(view => view.tittle.toLowerCase().includes(query));  // Cambiado de title a tittle
+    return temaMatches || tittleMatches;
+  });
+
+  currentPage = 1; // Restablecer a la primera página
+  renderTemas();
+});
+
+renderTemas();
+/*]]>*/
+</script>
+
+</body>
+</html>

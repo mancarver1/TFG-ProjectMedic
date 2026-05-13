@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Editar Pregunta</title>
+  <style>
+    body {
+      background-image: url('b.png');
+      background-size: cover;
+      background-position: center;
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .container {
+      width: 100%;
+      max-width: 500px;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    h1 {
+      text-align: center;
+      color: #ffffff;
+      margin-bottom: 20px;
+    }
+    .generic2 {
+      width: 100%;
+      margin-top: 10px;
+      display: flex;
+      justify-content: center;
+    }
+    p {
+      width: 100%;
+      margin: 10px 0;
+    }
+    input[type="text"],
+    input[type="submit"],
+    select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      box-sizing: border-box;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    input[type="submit"] {
+      background-color: #76c893;
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    input[type="submit"]:hover {
+      background-color: #68b484;
+    }
+  </style>
+</head>
+
+<body>
+<div class="container">
+  <form action="questionEdit" method="post" th:if="${idQuestion == 0}">
+    <p>Pregunta: <input type="text" name="question" /></p>
+    <p>Respuesta 1: <input type="text" name="answer1" /></p>
+    <p>Respuesta 2: <input type="text" name="answer2" /></p>
+    <p>Respuesta 3: <input type="text" name="answer3" /></p>
+    <p>Respuesta 4: <input type="text" name="answer4" /></p>
+    <p>Respuesta Correcta: <input type="text" name="correct" /></p>
+
+    <p>Tema:
+  <select name="theme" id="themeSelect" onchange="updateViews()">
+    <option value="">-- Selecciona un tema --</option>
+    <option th:each="t : ${themes}"
+            th:value="${t.theme}"
+            th:text="${t.theme}">
+    </option>
+  </select>
+</p>
+
+    <p>Hoja:
+      <select name="viewId" id="viewSelect">
+        <option value="">-- Selecciona una hoja --</option>
+      </select>
+    </p>
+
+    <input type="hidden" name="idQuestion" th:value="${idQuestion}" />
+
+    <div class="generic2">
+      <input type="submit" value="Guardar"/>
+    </div>
+  </form>
+<form action="questionEdit" method="post" th:if="${idQuestion != 0}">
+  <p>Pregunta: <input type="text" name="question" th:value="${question}" /></p>
+  <p>Respuesta 1: <input type="text" name="answer1" th:value="${answer1}" /></p>
+  <p>Respuesta 2: <input type="text" name="answer2" th:value="${answer2}" /></p>
+  <p>Respuesta 3: <input type="text" name="answer3" th:value="${answer3}" /></p>
+  <p>Respuesta 4: <input type="text" name="answer4" th:value="${answer4}" /></p>
+  <p>Respuesta Correcta: <input type="text" name="correct" th:value="${correct}" /></p>
+
+  <p>Tema:
+    <select name="theme" id="themeSelect" onchange="updateViews()">
+      <option value="">-- Selecciona un tema --</option>
+      <option th:each="t : ${themes}"
+              th:value="${t.theme}"
+              th:text="${t.theme}"
+              th:selected="${t.theme == theme}">
+      </option>
+    </select>
+  </p>
+
+  <p>Hoja:
+    <select name="viewId" id="viewSelect">
+      <option value="">-- Selecciona una hoja --</option>
+      <option th:each="v : ${view}"
+              th:value="${v.id}"
+              th:text="${v.tittle}"
+              th:if="${v.theme == theme}"
+              th:selected="${v.id == viewId}">
+      </option>
+    </select>
+  </p>
+
+  <input type="hidden" name="idQuestion" th:value="${idQuestion}" />
+
+  <div class="generic2">
+    <input type="submit" value="Guardar"/>
+  </div>
+</form>
+</div>
+
+<script th:inline="javascript">
+/*<![CDATA[*/
+  const views = /*[[${view}]]*/ [];
+
+  const viewSelect = document.getElementById('viewSelect');
+  const themeSelect = document.getElementById('themeSelect');
+
+  function updateViews() {
+    const selectedTheme = themeSelect.value;
+    viewSelect.innerHTML = '<option value="">-- Selecciona una hoja --</option>';
+
+    views
+      .filter(v => v.theme === selectedTheme)
+      .forEach(v => {
+        const option = document.createElement('option');
+        option.value = v.id;
+        option.textContent = v.tittle; 
+        viewSelect.appendChild(option);
+      });
+  }
+
+  themeSelect.addEventListener('change', updateViews);
+/*]]>*/
+</script>
+
+</body>
+</html>

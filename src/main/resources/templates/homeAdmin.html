@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html xmlns:th="https://thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <style>
+        body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+    }
+
+
+    .header-item a {
+        text-decoration: none;
+        color: white;
+        font-weight: bold;
+    }
+
+    .generic {
+        margin-top: 40px; /* espacio para que el contenido no se pegue al header */
+        padding: 20px 30px;
+    }
+
+    .link-style {
+        color: white;
+        text-decoration: none;
+    }
+
+    .link-style:hover {
+        text-decoration: underline;
+    }
+    
+
+    .left {
+        text-align: left;
+        flex: 1;
+    }
+
+    .right {
+        text-align: right;
+        flex: 1;
+    }
+
+    .link-style {
+        font-size: 16px;
+        color: #007bff;
+        text-decoration: none;
+        transition: color 0.3s ease;
+    }
+
+    .link-style:hover {
+        color: #0056b3;
+    }
+
+    @media (max-width: 600px) {
+
+
+        .header-item {
+            padding: 5px 0;
+            width: 100%;
+            text-align: center;
+        }
+
+        .link-style {
+            font-size: 14px;
+        }
+    }
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+    }
+
+      .header {
+      position: relative;
+      top: 0; left: 0;
+      width: 100%; height: 60px;
+      background-color: #008000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    .header a {
+      color: white;
+      font-weight: bold;
+      text-decoration: none;
+      font-size: 1rem;
+      padding: 8px 12px;
+      background-color: rgba(0,0,0,0.2);
+      border-radius: 4px;
+      transition: background-color 0.3s;
+    }
+
+    .header a:hover {
+      background-color: rgba(0,0,0,0.4);
+    }
+
+
+    .header-item a {
+        text-decoration: none;
+        color: white;
+        font-weight: bold;
+    }
+
+    .generic {
+        margin-top: 40px; /* espacio para que el contenido no se pegue al header */
+        padding: 20px 30px;
+    }
+
+    .link-style {
+        color: white;
+        text-decoration: none;
+    }
+
+    .link-style:hover {
+        text-decoration: underline;
+    }
+    
+        body {
+            background-image: url('b.png');
+            background-size: cover;
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+        }
+        h1 {
+            text-align: center;
+            color: #ffffff;
+        }
+        .link-style {
+            text-decoration: none;
+            color: #ffffff; 
+        }
+        .generic {
+            max-width: 400px;
+            margin: 20px auto;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .green-bg {
+            background-color: #008000; 
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        p {
+            margin: 10px 0;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        input[type="submit"] {
+            background-color: #4caf50;
+            color: #fff; 
+            cursor: pointer;
+        }
+        input[type="submit"]:hover {
+            background-color: #45a049; 
+        }
+    </style>
+    <title>Insert title here</title>
+</head>
+<body>
+<div class="header">
+ <div style="display: flex; align-items: center; width: 100%; position: relative;">
+    <a th:href="@{/home}" style="position: absolute; left: 0;">Volver</a>
+    <a th:href="@{/userInfo}" th:text="${usuario}" style="margin: 0 auto;">Usuario</a>
+</div>
+</div>
+
+<div class="generic">
+    <form action="trials-done-admin" method="get">
+        <p><input type="submit" value="Estadísticas Cuestionarios" /></p>
+    </form>
+</div>
+<div class="generic">
+    <form action="editarUsuario" method="get">
+        <p><input type="submit" value="Información usuarios" /></p>
+    </form>
+</div>
+<div class="generic">
+    <form action="editarTemas" method="get">
+        <p><input type="submit" value="Información Temas" /></p>
+    </form>
+</div>
+<div class="generic">
+    <form action="editarVistas" method="get">
+        <p><input type="submit" value="Información Vistas" /></p>
+    </form>
+</div>
+
+   <div class="generic">
+        <form action="editarPreguntas" method="get">
+            <input type="submit" value="Información Preguntas" />
+        </form>
+    </div>
+    
+    
+    
+
+</body>
+</html>

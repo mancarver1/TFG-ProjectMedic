@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editar Usuario</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      background-image: url('b.png');
+      background-size: cover;
+      background-position: center;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding-top: 80px; 
+    }
+
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 60px;
+      background-color: #008000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 30px;
+      color: white;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+      z-index: 1000;
+    }
+
+    .header-item a {
+      color: white;
+      font-weight: bold;
+      text-decoration: none;
+      font-size: 1rem;
+    }
+
+    .header-item a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 400px;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 30px 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      text-align: left;
+    }
+
+    .container h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #008000;
+      font-size: 1.5em;
+    }
+
+    .field-group {
+      margin-bottom: 15px;
+    }
+
+    .field-group label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 5px;
+      color: #333;
+    }
+
+    .field-group input[type="text"],
+    .field-group input[type="password"],
+    .field-group input[type="email"] {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      box-sizing: border-box;
+    }
+
+    .button-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .button-row .btn {
+      flex: 1;
+    }
+
+    .btn input[type="submit"] {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 5px;
+      font-size: 1rem;
+      cursor: pointer;
+      background-color: #4caf50;
+      color: white;
+      transition: background-color 0.3s ease;
+    }
+
+    .btn input[type="submit"]:hover {
+      background-color: #45a049;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 20px 15px;
+      }
+      .button-row {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Editar Usuario</h1>
+    <form th:action="@{/userEdit}" method="post">
+      <div class="field-group">
+        <label for="username">Usuario</label>
+        <input type="text" id="username" name="username" th:value="${us}" required />
+      </div>
+      <div class="field-group">
+        <label for="cont">Contraseña</label>
+        <input type="password" id="cont" name="cont" th:value="${cont}" required />
+      </div>
+      <div class="field-group">
+        <label for="email">Correo electrónico</label>
+        <input type="email" id="email" name="email" th:value="${email}" required />
+      </div>
+      <div th:if="${idUser != 0}">
+        <input type="hidden" name="id" th:value="${idUser}" />
+      </div>
+      <div class="button-row">
+        <div class="btn">
+          <input type="submit" value="Guardar cambios" />
+        </div>
+        <div class="btn">
+          <form th:action="@{/home}" method="get">
+            <input type="submit" value="Cancelar" />
+          </form>
+        </div>
+      </div>
+    </form>
+  </div>
+
+</body>
+</html>

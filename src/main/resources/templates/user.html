@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro de Usuario</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      background-image: url('b.png');
+      background-size: cover;
+      background-position: center;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 400px;
+      background: rgba(255, 255, 255, 0.85);
+      padding: 30px 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      text-align: center;
+    }
+
+    .container h1 {
+      margin-bottom: 20px;
+      color: #008000;
+      font-size: 1.6em;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      margin-bottom: 15px;
+    }
+
+    .form-group p {
+      margin: 0 0 5px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .form-group input[type="text"],
+    .form-group input[type="email"],
+    .form-group input[type="password"] {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      box-sizing: border-box;
+    }
+
+    .button-row {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .generic2 {
+      flex: 1;
+      max-width: 180px;
+    }
+
+    .generic2 input[type="submit"] {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 5px;
+      background-color: #4caf50;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .generic2 input[type="submit"]:hover {
+      background-color: #45a049;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 20px 15px;
+      }
+      .button-row {
+        flex-direction: column;
+      }
+      .generic2 {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Registro de Usuario</h1>
+    <form th:action="@{/userSave}" method="post" id="reg">
+      <div class="form-group">
+        <p>Username:</p>
+        <input type="text" name="username" placeholder="Introduce tu usuario" required />
+      </div>
+
+      <div class="form-group">
+        <p>Email:</p>
+        <input type="email" name="email" placeholder="ejemplo@correo.com" required />
+      </div>
+
+      <div class="form-group">
+        <p>Contraseña:</p>
+        <input type="password" name="cont" placeholder="••••••••" required />
+      </div>
+
+      <div class="button-row">
+        <div class="generic2">
+          <input type="submit" value="Registrarse" />
+        </div>
+        <div class="generic2">
+          <form th:action="@{/login}" method="get">
+            <input type="submit" value="Cancelar" />
+          </form>
+        </div>
+      </div>
+    </form>
+  </div>
+
+</body>
+</html>

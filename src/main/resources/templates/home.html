@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Página Principal</title>
+      <style>
+        body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+    }
+
+    .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background-color: #4caf50;
+        padding: 10px 30px;
+        color: white;
+        position: relative; 
+        height: 60px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .header-item a {
+        text-decoration: none;
+        color: white;
+        font-weight: bold;
+    }
+
+    .generic {
+        margin-top: 40px; 
+        padding: 20px 30px;
+    }
+
+    .link-style {
+        color: white;
+        text-decoration: none;
+    }
+
+    .link-style:hover {
+        text-decoration: underline;
+    }
+     .header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+         background-color: #008000; 
+        padding: 10px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        z-index: 1000;
+        backdrop-filter: blur(5px); 
+    }
+
+    .header-item {
+        display: flex;
+        justify-content: center;
+    }
+
+    .left {
+        text-align: left;
+        flex: 1;
+    }
+
+    .right {
+        text-align: right;
+        flex: 1;
+    }
+
+    .link-style {
+        font-size: 16px;
+        color: #007bff;
+        text-decoration: none;
+        transition: color 0.3s ease;
+    }
+
+    .link-style:hover {
+        color: #0056b3;
+    }
+
+    @media (max-width: 600px) {
+
+
+        .header-item {
+            padding: 5px 0;
+            width: 100%;
+            text-align: center;
+        }
+
+        .link-style {
+            font-size: 14px;
+        }
+    }
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+    }
+
+
+
+      .header-item {
+   position: relative;       top: 0; left: 0;
+      width: 100%; height: 60px;
+      background-color: #008000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    .header-item a {
+      color: white;
+      font-weight: bold;
+      text-decoration: none;
+      font-size: 1rem;
+      padding: 8px 12px;
+      background-color: rgba(0,0,0,0.2);
+      border-radius: 4px;
+      transition: background-color 0.3s;
+    }
+
+    .header-item a:hover {
+      background-color: rgba(0,0,0,0.4);
+    }
+
+
+    .generic {
+        margin-top: 40px; 
+        padding: 20px 30px;
+    }
+
+    .link-style {
+        color: white;
+        text-decoration: none;
+    }
+
+    .link-style:hover {
+        text-decoration: underline;
+    }
+    
+        body {
+            background-image: url('b.png');
+            background-size: cover;
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+        }
+        h1 {
+            text-align: center;
+            color: #ffffff; /* color del texto 
+        }
+        .link-style {
+            text-decoration: none;
+            color: #ffffff; /* color del texto blanco 
+        }
+        .generic {
+            max-width: 400px;
+            margin: 20px auto;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .green-bg {
+            background-color: #008000; 
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        p {
+            margin: 10px 0;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        input[type="submit"] {
+            background-color: #4caf50; 
+            color: #fff; 
+            cursor: pointer;
+        }
+        input[type="submit"]:hover {
+            background-color: #45a049; 
+        }
+    </style>
+</head>
+<body>
+    <div class="header-item ">
+      <a th:href="@{/userInfo}" th:text="${usuario}">Usuario</a>
+   
+  </div>
+
+  <div class="content">
+    <div class="generic">
+      <form th:action="@{/busqueda}" method="get">
+        <p><input type="submit" value="Buscar"/></p>
+      </form>
+    </div>
+
+    <div class="generic">
+      <form th:action="@{/evaluacion}" method="get">
+        <p><input type="submit" value="Evaluación"/></p>
+      </form>
+    </div>
+
+    <div class="generic">
+      <form th:action="@{/trials-done}" method="get">
+        <p><input type="submit" value="Ver cuestionarios antiguos"/></p>
+      </form>
+    </div>
+
+    <div th:if="${admin == 'TRUE'}" class="generic">
+      <form th:action="@{/adminVista}" method="get">
+        <p><input type="submit" value="Añadir Información"/></p>
+      </form>
+    </div>
+  </div>
+
+</body>
+</html>
+

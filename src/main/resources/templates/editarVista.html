@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html xmlns:th="https://thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Vistas</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            background-image: url('b.png');
+            background-size: cover;
+            background-position: center;
+            min-height: 100vh;
+            padding-top: 80px; 
+     
+    .header {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 60px;
+      background-color: #008000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    .header a {
+      color: white;
+      font-weight: bold;
+      text-decoration: none;
+      font-size: 1rem;
+      padding: 8px 12px;
+      background-color: rgba(0,0,0,0.2);
+      border-radius: 4px;
+      transition: background-color 0.3s;
+    }
+
+    .header a:hover {
+      background-color: rgba(0,0,0,0.4);
+    }
+        .header-item a {
+            color: white;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        .header-item a:hover {
+            text-decoration: underline;
+        }
+        .generic {
+            max-width: 500px;
+            margin: 20px auto;
+            background: rgba(255, 255, 255, 0.85);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+        .list-container {
+            width: 90%;
+            max-width: 600px;
+            margin: 20px auto;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+        li {
+            background-color: #f0f0f0;
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 8px;
+            transition: background-color 0.3s;
+        }
+        li:hover {
+            background-color: #d9d9d9;
+        }
+        a {
+            text-decoration: none;
+            color: #333;
+            font-weight: bold;
+            display: block;
+        }
+        a:hover {
+            color: #007bff;
+        }
+        input[type="submit"] {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            background-color: #4caf50;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-bottom: 20px;
+            transition: background-color 0.3s;
+        }
+        input[type="submit"]:hover {
+            background-color: #45a049;
+        }
+        @media (max-width: 600px) {
+            .header {
+                padding: 0 15px;
+            }
+            .list-container {
+                width: 95%;
+                padding: 15px;
+            }
+            input[type="submit"] {
+                font-size: 14px;
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+ <div style="display: flex; align-items: center; width: 100%; position: relative;">
+    <a th:href="@{/home}" style="position: absolute; left: 0;">Volver</a>
+    <a th:href="@{/userInfo}" th:text="${usuario}" style="margin: 0 auto;">Usuario</a>
+</div>
+</div>
+    <div class="generic">
+        <form action="viewEditAdminNew" method="get">
+            <input type="submit" value="Crear Nueva Vista" />
+        </form>
+    </div>
+
+<div class="list-container">
+    <ul>
+        <li th:each="entry : ${viewsByTheme}">
+            <h3 th:text="${entry.key}" style="margin-bottom: 10px; color: #004d00;"></h3>
+
+            <ul>
+                <li th:each="p : ${entry.value}" style="display: flex; justify-content: space-between; align-items: center;">
+                    <a th:href="@{'/viewEditAdmin/' + ${p.id}}" style="flex: 1; text-decoration: none; color: #333;">
+                        <span th:text="${p.tittle}"></span> -
+                        <span th:text="${p.theme}"></span> -
+                        <span th:text="${p.sheet}"></span>
+                    </a>
+                    <form th:action="@{'/deleteView/' + ${p.id}}" method="post" style="display:inline;">
+                        <button type="submit" style="background-color: #ff4d4d; color: white; border: none; padding: 8px 12px; border-radius: 5px; cursor: pointer;">
+                            Eliminar
+                        </button>
+                    </form>
+                </li>
+            </ul>
+        </li>
+    </ul>
+</div>
+
+
+</body>
+</html>
+

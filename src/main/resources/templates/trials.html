@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PROJECT MEDIC</title>
+  <style>
+    /* GLOBAL */
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      background-image: url('b.png');
+      background-size: cover;
+      background-position: center;
+      min-height: 100vh;
+      padding-top: 80px; /* para dejar espacio bajo el header */
+    }
+
+  .header {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 60px;
+      background-color: #008000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    .header a {
+      color: white;
+      font-weight: bold;
+      text-decoration: none;
+      font-size: 1rem;
+      padding: 8px 12px;
+      background-color: rgba(0,0,0,0.2);
+      border-radius: 4px;
+      transition: background-color 0.3s;
+    }
+
+    .header a:hover {
+      background-color: rgba(0,0,0,0.4);
+    }
+
+    /* CONTENEDOR PRINCIPAL */
+    .content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      padding: 20px;
+    }
+
+    /* BLOQUES GENÉRICOS (formularios, mensajes...) */
+    .generic {
+      width: 100%;
+      max-width: 600px;
+      background: rgba(255,255,255,0.9);
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    /* BOTONES DE SUBMIT UNIFORMES */
+    .generic input[type="submit"] {
+      width: 100%;
+      max-width: 400px;
+      padding: 12px;
+      margin: 10px auto;
+      display: block;
+      border: none;
+      border-radius: 5px;
+      background-color: #4caf50;
+      color: white;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+    .generic input[type="submit"]:hover {
+      background-color: #45a049;
+    }
+
+    /* TITULOS Y TEXTO */
+    .titulo-principal {
+      font-size: 1.8rem;
+      font-weight: bold;
+      margin-bottom: 15px;
+      text-transform: uppercase;
+      color: #333;
+    }
+    .info-item {
+      font-size: 1.1rem;
+      margin: 8px 0;
+      color: #555;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 600px) {
+      body { padding-top: 70px; }
+      .header { padding: 0 15px; }
+      .generic { padding: 15px; }
+      .generic input[type="submit"] { max-width: 100%; }
+      .titulo-principal { font-size: 1.4rem; }
+      .info-item { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="header">
+ <div style="display: flex; align-items: center; width: 100%; position: relative;">
+    <a th:href="@{/home}" style="position: absolute; left: 0;">Volver</a>
+    <a th:href="@{/userInfo}" th:text="${us}" style="margin: 0 auto;">Usuario</a>
+</div>
+</div>
+
+  <div class="content">
+
+    <div th:if="${control == 'control'}" class="generic">
+      <input type="submit" value="1 Pregunta" onclick="location.href='pregunta1'" />
+      <input type="submit" value="5 Preguntas" onclick="location.href='pregunta5'" />
+      <input type="submit" value="5 Preguntas Kahoot" onclick="location.href='pregunta5H'" />
+    </div>
+
+    <div th:if="${control == 't'}" class="generic">
+      <p class="titulo-principal" th:text="${t.pregunta}">¿Pregunta?</p>
+      <div th:each="opt : ${preguntas}">
+        <form th:action="@{/pregunta1}" method="post">
+          <input type="hidden" name="pregunta" th:value="${opt}" />
+          <input type="submit" th:value="${opt}" />
+        </form>
+      </div>
+    </div>
+
+    <div th:if="${control == 't5'}" class="generic">
+      <p class="titulo-principal" th:text="${trial.pregunta}">¿Pregunta trial?</p>
+      <div th:each="opt : ${preguntas}">
+        <form th:action="@{/pregunta5}" method="post">
+          <input type="hidden" name="pregunta" th:value="${opt}" />
+          <input type="submit" th:value="${opt}" />
+        </form>
+      </div>
+    </div>
+
+    <div th:if="${control == 't5H'}" class="generic">
+      <p class="titulo-principal" th:text="${trial.pregunta}">¿Pregunta con tiempo?</p>
+      <p>Tiempo restante: <span id="counter">10</span> s</p>
+      <form th:id="timeoutForm" th:action="@{/timeout}" method="post">
+        <input type="hidden" name="timeout" value="false"/>
+      </form>
+      <div th:each="opt, stat : ${preguntas}">
+        <form th:action="@{/pregunta5H}" method="post">
+          <input type="hidden" name="pregunta" th:value="${opt}" />
+          <input type="submit" th:value="${opt}" />
+        </form>
+      </div>
+    </div>
+
+    <div th:if="${control == 'a'}" class="generic">
+      <p class="info-item" th:text="${a}">Resultado A</p>
+      <input type="submit" value="Volver a evaluación" onclick="location.href='evaluacion'" />
+    </div>
+    <div th:if="${control == 'b'}" class="generic">
+      <p class="info-item" th:text="${b}">Resultado B</p>
+      <input type="submit" value="Volver a evaluación" onclick="location.href='evaluacion'" />
+    </div>
+
+  </div>
+
+  <script>
+    let seconds = 10;
+    function updateCounter() {
+      const el = document.getElementById('counter');
+      el.textContent = seconds;
+      if (seconds === 0) document.getElementById('timeoutForm').submit();
+      else { seconds--; setTimeout(updateCounter, 1000); }
+    }
+    window.onload = updateCounter;
+  </script>
+</body>
+</html>

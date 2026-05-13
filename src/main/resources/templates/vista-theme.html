@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detalle de Vista</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-image: url('b.png');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      min-height: 100vh;
+      padding-top: 70px; /* espacio para header fijo */
+    }
+
+    /* HEADER FIJO CON BOTÓN CENTRADO */
+    .header {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 60px;
+      background-color: #008000;
+      display: flex;
+      justify-content: center;    /* centra el botón */
+      align-items: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+      z-index: 1000;
+    }
+    .header a {
+      color: white;
+      font-weight: bold;
+      text-decoration: none;
+      font-size: 1rem;
+      padding: 8px 16px;
+      transition: background-color 0.3s;
+      background-color: rgba(0,0,0,0.2);
+      border-radius: 4px;
+    }
+    .header a:hover {
+      background-color: rgba(0,0,0,0.4);
+    }
+
+    .container {
+      width: 90%;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+      background: rgba(255,255,255,0.95);
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .titulo-principal {
+      font-size: 1.8em;
+      text-align: center;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #333;
+    }
+
+    .contenido {
+      color: #555;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+    .nav-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 20px;
+    }
+    .footer-button {
+      background-color: #4caf50;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background-color 0.3s;
+    }
+    .footer-button:hover {
+      background-color: #45a049;
+    }
+
+   
+    .image-container {
+      display: flex;
+      gap: 20px;  
+      justify-content: center;  
+      margin-top: 20px;
+    }
+
+    .image-container img {
+      max-width: 45%;  
+      border-radius: 8px;
+    }
+
+    @media (max-width: 600px) {
+      .header { padding: 10px; }
+      .titulo-principal { font-size: 1.4em; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="header">
+ <div style="display: flex; align-items: center; width: 100%; position: relative;">
+    <a th:href="@{/home}" style="position: absolute; left: 0;">Volver</a>
+    <a th:href="@{/userInfo}" th:text="${us}" style="margin: 0 auto;">Usuario</a>
+</div>
+</div>
+
+  <div class="container">
+    <!-- Título con tema -->
+    <p class="titulo-principal" th:text="${view.theme}">Tema</p>
+
+    <div class="contenido" th:utext="${view.content}">
+      <!-- Aquí va el contenido dinámico -->
+    </div>
+
+    <div class="image-container">
+      <!-- Mostrar imagen 1 si existe -->
+      <div th:if="${view.imagePath}">
+        <img th:src="@{${view.imagePath}}" alt="Imagen 1" />
+      </div>
+
+      <div th:if="${view.imagePath2}">
+        <img th:src="@{${view.imagePath2}}" alt="Imagen 2" />
+      </div>
+    </div>
+
+    <div class="nav-buttons">
+      <form th:action="@{/ver-vista}" method="get" th:if="${page > 0}">
+        <input type="hidden" name="theme" th:value="${theme}" />
+        <input type="hidden" name="page" th:value="${page - 1}" />
+        <button type="submit" class="footer-button">Página anterior</button>
+      </form>
+
+      <form th:action="@{/ver-vista}" method="get" th:if="${page < totalPages - 1}">
+        <input type="hidden" name="theme" th:value="${theme}" />
+        <input type="hidden" name="page" th:value="${page + 1}" />
+        <button type="submit" class="footer-button">Página siguiente</button>
+      </form>
+
+      <form th:action="@{/pregunta5}" method="get" th:if="${page == totalPages - 1}">
+        <input type="hidden" name="extra" th:value="${theme}" />
+        <button type="submit" class="footer-button">Cuestionario</button>
+      </form>
+    </div>
+  </div>
+
+</body>
+</html>

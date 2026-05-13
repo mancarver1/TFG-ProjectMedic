@@ -1,0 +1,106 @@
+<html xmlns:th="https://thymeleaf.org">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+<style>
+      body {
+            background-image: url('b.png');
+            background-size: cover;
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        h1 {
+            text-align: center;
+            color: #ffffff; /* color del texto */
+        }
+        .link-style {
+            text-decoration: none;
+            color: #ffffff; /* color del texto blanco */
+        }
+        .generic {
+            max-width: 400px;
+            margin: 20px auto;
+            background: rgba(255, 255, 255, 0.8); /* fondo semi-transparente */
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+         .generic2 {
+            max-width: 400px;
+            margin: 20px auto;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        .green-bg {
+            background-color: #008000; /* verde oscuro */
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        p {
+            margin: 10px 0;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+          .container {
+            width: 90%; /* Ancho máximo del contenedor */
+                        heigth: 90%; /* Ancho máximo del contenedor */
+                        text-align: center;
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+                        color: black; /* Color de la fuente */
+                                    place-items: center; /* Alinear vertical y horizontalmente el contenido */
+        }
+        input[type="submit"] {
+            background-color: #4caf50; /* color de fondo verde */
+            color: #fff; /* color del texto blanco */
+            cursor: pointer;
+        }
+        input[type="submit"]:hover {
+            background-color: #45a049; /* color de fondo verde oscuro al pasar el ratón */
+        }
+    </style>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+<div class = "container">
+ <form action="userEdit"  method="post">
+ 	
+    	<p>Username: <input type="text" th:value="${us}" name = "username"/></p>
+         
+    	<p>Password: <input type="text" th:value="${cont}" name = "cont"/></p>
+         
+            	<p>email: <input type="text"  th:value="${email}"name = "email"/></p>
+             <div th:if="${idUser != 0}" >
+            <input type="hidden"  th:value="${idUser}"name = "id"/>
+            </div>
+        
+            <div class = "generic2">
+        
+        <p>
+        
+        <input type="submit" value="Submit" /></p></div>
+    </form>
+    <div class = "generic2">
+     <form action="userInfo"  method="get">
+ 	
+    
+        
+        <p><input type="submit" value="Volver" /></p>
+    </form>
+    </div>
+    </div>
+    </body>
+</html>
